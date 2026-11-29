@@ -1,12 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { gekkoCoins } from "@/data/content";
 import { CoinCard, SectionTitle, TelegramCallout } from "@/components/shell";
 
 export const Route = createFileRoute("/gekko")({
   component: GekkoPage,
-  head: () => ({
-    meta: [{ title: "Gekko.cash coins · MemecoinDev" }],
-  }),
+  head: () =>
+    pageHead({
+      title: "Gekko.cash coins · MemecoinDev",
+      description:
+        "Gekko.cash coins launched under MemecoinDev on Robinhood chain. Same rules as Pump.fun: no dev allocation, no pre-mine, no team wallet.",
+      path: "/gekko",
+    }),
 });
 
 function GekkoPage() {

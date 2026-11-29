@@ -1,11 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { EmailLink, LegalPage, LegalSection, OtherPolicy, linkClass } from "@/components/legal";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
-  head: () => ({
-    meta: [{ title: "Privacy Policy · MemecoinDev" }],
-  }),
+  head: () =>
+    pageHead({
+      title: "Privacy Policy · MemecoinDev",
+      description:
+        "What memecoindev.vip actually collects, written from how the site is built. Linked sites have their own rules.",
+      path: "/privacy",
+    }),
 });
 
 function PrivacyPage() {
