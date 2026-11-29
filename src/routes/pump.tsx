@@ -1,12 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { pumpCoins } from "@/data/content";
 import { CoinCard, SectionTitle, TelegramCallout } from "@/components/shell";
 
 export const Route = createFileRoute("/pump")({
   component: PumpPage,
-  head: () => ({
-    meta: [{ title: "Pump.fun coins · MemecoinDev" }],
-  }),
+  head: () =>
+    pageHead({
+      title: "Pump.fun coins · MemecoinDev",
+      description:
+        "Pump.fun coins launched under MemecoinDev on Solana. No dev allocation, no pre-mine, no team wallet, and any dev buy is live on chain.",
+      path: "/pump",
+    }),
 });
 
 function PumpPage() {

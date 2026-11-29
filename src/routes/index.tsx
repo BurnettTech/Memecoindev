@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SITE_URL, pageHead } from "@/lib/seo";
 import {
   gekkoCoins,
   interests,
@@ -23,7 +24,23 @@ import {
 export const Route = createFileRoute("/")({
   component: Home,
   head: () => ({
-    meta: [{ title: "MemecoinDev · Official site" }],
+    ...pageHead({
+      title: "MemecoinDev · Official site",
+      description:
+        "Official site for MemecoinDev. Mark's Pump.fun and Gekko.cash coins, wallets, and the only places he talks: X and Discord.",
+      path: "/",
+    }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "MemecoinDev",
+          url: `${SITE_URL}/`,
+        }),
+      },
+    ],
   }),
 });
 

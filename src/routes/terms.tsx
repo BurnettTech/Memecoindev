@@ -1,12 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { profile } from "@/data/content";
 import { EmailLink, LegalPage, LegalSection, OtherPolicy, linkClass } from "@/components/legal";
 
 export const Route = createFileRoute("/terms")({
   component: TermsPage,
-  head: () => ({
-    meta: [{ title: "Terms of Use · MemecoinDev" }],
-  }),
+  head: () =>
+    pageHead({
+      title: "Terms of Use · MemecoinDev",
+      description:
+        "Plain terms for using memecoindev.vip, a personal site. It is not a bank, an exchange, or an advice desk.",
+      path: "/terms",
+    }),
 });
 
 function TermsPage() {

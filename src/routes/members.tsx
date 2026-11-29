@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -40,16 +41,16 @@ const ANCHOR_DESK_URL = "https://desk.memecoindev.vip";
 export const Route = createFileRoute("/members")({
   loader: () => getMembersState(),
   component: MembersPage,
-  head: () => ({
-    meta: [
-      { title: "Members · MemecoinDev" },
-      {
-        name: "description",
-        content:
-          "Members area for $ANCHOR holders: launch watchlist, early access and holder tools.",
-      },
-    ],
-  }),
+  head: () => {
+    const base = pageHead({
+      title: "Members · MemecoinDev",
+      description:
+        "Members area for $ANCHOR holders: launch watchlist, early access and holder tools.",
+      path: "/members",
+    });
+    // Holder area: keep it out of search results. Not disallowed in robots.txt so crawlers can read this tag.
+    return { ...base, meta: [...base.meta, { name: "robots", content: "noindex, follow" }] };
+  },
 });
 
 const fmt = (n: number) => n.toLocaleString("en-US");
